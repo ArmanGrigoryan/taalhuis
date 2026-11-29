@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER // everything
+  STAFF // courses, enrolments, messages
+  TEACHER // only their own courses and rosters
+}
+
+enum Level {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum Mode {
+  ONLINE
+  ON_SITE
+}
+
+enum EnrolStatus {
+  ENROLLED
+  WAITLIST
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STAFF)
+  createdAt    DateTime @default(now())
+  teacher      Teacher?
+}
+
+model Teacher {
+  id        String   @id @default(cuid())
+  name      String
+  bioEn     String
+  bioNl     String
+  bioFr     String
+  /// Languages taught ("en", "nl", "fr").
+  languages String[]
+  palette   String
+  active    Boolean  @default(true)
+  userId    String?  @unique
+  user      User?    @relation(fields: [userId], references: [id])
+  courses   Course[]
+}
+
+/// A weekly course: `weeks` lessons on the same weekday and time, starting on `startDate`.
+model Course {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  /// The language that is taught ("en", "nl", "fr").
+  language    String
+  level       Level
+  titleEn     String
+  titleNl     String
+  titleFr     String
+  summaryEn   String
+  summaryNl   String
+  summaryFr   String
+  startDate   DateTime     @db.Date
+  weeks       Int
+  /// Minutes after midnight, Brussels time.
+  startMinute Int
+  durationMin Int
+  capacity    Int
+  priceCents  Int
+  mode        Mode
+  palette     String
+  published   Boolean      @default(true)
+  teacherId   String?
+  teacher     Teacher?     @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  enrolments  Enrolment[]
+  createdAt   DateTime     @default(now())
+
+  @@index([published, language, level])
+}
+
+model Enrolment {
+  id        String      @id @default(cuid())
+  enrolNo   Int         @unique @default(autoincrement())
+  token     String      @unique
+  courseId  String
+  course    Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  name      String
+  email     String
+  status    EnrolStatus
+  /// CEFR level from the placement test, when the student took it first.
+  placement Level?
+  locale    String      @default("en")
+  createdAt DateTime    @default(now())
+
+  @@index([courseId, status, createdAt])
+}
+
+/// Placement test questions, written in the language that is tested.
+model TestQuestion {
+  id       String @id @default(cuid())
+  language String
+  position Int
+  level    Level
+  prompt   String
+  options  String[]
+  correct  Int
+
+  @@unique([language, position])
+}
+
+model TestAttempt {
+  id        String   @id @default(cuid())
+  language  String
+  correct   Int
+  total     Int
+  level     Level
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  messageNo Int      @unique @default(autoincrement())
+  name      String
+  email     String
+  topic     String
+  body      String
+  handled   Boolean  @default(false)
+  locale    String   @default("en")
+  createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+}
