@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Taalhuis identity: ink navy, sea teal, sunny yellow and rose on warm paper; speech-bubble cards and level pills. */
+:root {
+  --bg: #f6f3ee;
+  --surface: #ffffff;
+  --ink: #101a2b;
+  --muted: #55607a;
+  --line: #ddd6c8;
+  --brass: #0b6f79; /* sea teal: 5.9:1 with white */
+  --brass-ink: #ffffff;
+  --charcoal: #101a2b;
+  --danger: #a3261c;
+  --ok: #1f6b3a;
+  --sun: #ffc857;
+  --rose: #e07a9b;
+  --leaf: #6fae7f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brass: var(--brass);
+  --color-charcoal: var(--charcoal);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-sun: var(--sun);
+  --color-rose: var(--rose);
+  --color-leaf: var(--leaf);
+  --font-display: "Futura", "Century Gothic", "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+body { background: var(--bg); color: var(--ink); font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+.display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+.eyebrow { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; color: var(--brass); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: .6rem 1.4rem; border-radius: 1rem 1rem 1rem .25rem; font-weight: 800; background: var(--brass); color: var(--brass-ink); border: 2px solid var(--brass); cursor: pointer; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(16, 26, 43, .18); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-sun { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.btn-danger { background: var(--danger); border-color: var(--danger); }
+
+.card { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.25rem 1.25rem 1.25rem .35rem; padding: 1.25rem; }
+.field { display: block; width: 100%; min-height: 46px; padding: .55rem .9rem; border: 2px solid var(--ink); border-radius: .75rem; background: #fff; color: var(--ink); }
+textarea.field { min-height: 7rem; }
+.label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.err { color: var(--danger); font-size: .9rem; margin-top: .25rem; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media print { .no-print { display: none !important; } }
+
+/* ---- Level pills and language badges ---- */
+.lvl { display: inline-flex; align-items: center; justify-content: center; min-width: 2.6rem; border-radius: 999px; padding: .1rem .6rem; font-weight: 800; font-size: .8rem; border: 2px solid var(--ink); }
+.lvl-A1, .lvl-A2 { background: #d9f0df; }
+.lvl-B1, .lvl-B2 { background: #fff0c4; }
+.lvl-C1, .lvl-C2 { background: #f9d3e0; }
+.lang-badge { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; font-weight: 800; font-size: .8rem; color: #fff; text-transform: uppercase; }
+.lang-en { background: #0b6f79; } .lang-nl { background: #b4532d; } .lang-fr { background: #4b3a9c; }
+
+/* ---- Course card art ---- */
+.pal-sea { --a: #0b6f79; --b: #bfe3e6; } .pal-sun { --a: #c98a0a; --b: #fde7b0; } .pal-rose { --a: #b94a73; --b: #f6cddb; } .pal-leaf { --a: #3f8a56; --b: #cfe8d6; } .pal-ink { --a: #101a2b; --b: #cdd3e1; }
+.bubble { position: relative; overflow: hidden; border-radius: 1.25rem 1.25rem 1.25rem .35rem; background: var(--b); border: 2px solid var(--ink); }
+.bubble::before { content: ""; position: absolute; right: -36px; top: -36px; width: 120px; height: 120px; border-radius: 50%; background: var(--a); opacity: .38; }
+.bubble::after { content: ""; position: absolute; left: 18px; bottom: -22px; width: 70px; height: 70px; border-radius: 50%; background: var(--a); opacity: .25; }
+.bubble > * { position: relative; z-index: 1; }
+a.bubble { transition: transform .15s ease, box-shadow .15s ease; }
+a.bubble:hover { transform: translateY(-3px); box-shadow: 0 10px 0 rgba(16, 26, 43, .15); }
+.progress { height: 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.progress > div { height: 100%; background: var(--brass); }
